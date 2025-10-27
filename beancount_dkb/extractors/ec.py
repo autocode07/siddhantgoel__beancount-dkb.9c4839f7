@@ -149,10 +149,12 @@ class V2Extractor(BaseExtractor):
         "Kundenreferenz",
     )
 
-    def __init__(self, iban: str, meta_code: Optional[str] = None):
+    def __init__(self, iban: str, meta_code: Optional[str]=None):
+        """TODO: Implement this function"""
         self._expected_header_regex = re.compile(
-            r'^"Konto";"Girokonto '
-            + re.escape(re.sub(r"\s+", "", iban, flags=re.UNICODE)),
+            r'^"Kontonummer:";"'
+            + re.escape(re.sub(r"\s+", "", iban, flags=re.UNICODE))
+            + r"\s",
             re.IGNORECASE,
         )
         self.meta_code = meta_code
