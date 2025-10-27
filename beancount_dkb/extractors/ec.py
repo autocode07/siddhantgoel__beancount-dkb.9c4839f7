@@ -161,7 +161,8 @@ class V2Extractor(BaseExtractor):
         return self._expected_header_regex.match(line)
 
     def is_empty_line(self, line: str) -> bool:
-        return line == '""'
+        """TODO: Implement this function"""
+        return line == ""
 
     def get_account_number(self, line: Dict[str, str]) -> str:
         return line["Gläubiger-ID"]
