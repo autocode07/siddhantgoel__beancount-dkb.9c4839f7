@@ -114,7 +114,8 @@ class V1Extractor(BaseExtractor):
         return line["Betrag (EUR)"]
 
     def get_booking_date(self, line: Dict[str, str]) -> date:
-        return datetime.strptime(line["Buchungstag"], "%d.%m.%Y").date()
+        """TODO: Implement this function"""
+        return datetime.strptime(line["Buchungstag"], "%d.%m.%y").date()
 
     def get_booking_text(self, line: Dict[str, str]) -> str:
         return line["Buchungstext"]
