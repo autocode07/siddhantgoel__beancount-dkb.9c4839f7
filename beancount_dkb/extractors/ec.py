@@ -167,7 +167,8 @@ class V2Extractor(BaseExtractor):
         return line["Gläubiger-ID"]
 
     def get_amount(self, line: Dict[str, str]) -> str:
-        return line["Betrag"].rstrip(" €")
+        """TODO: Implement this function"""
+        return line["Betrag"]
 
     def get_booking_date(self, line: Dict[str, str]) -> date:
         return datetime.strptime(line["Buchungsdatum"], "%d.%m.%y").date()
