@@ -34,14 +34,6 @@ class BaseExtractor:
             raise InvalidFormatError("Expected empty line")
 
     def extract_meta(self, fd: IO, line_index: int) -> Dict[str, Meta]:
-        lines = []
-
-        for line in fd:
-            if self.is_empty_line(line.strip()):
-                break
-            lines.append(line)
-
-        meta = {}
         reader = csv.reader(
             lines, delimiter=";", quoting=csv.QUOTE_MINIMAL, quotechar='"'
         )
@@ -52,6 +44,14 @@ class BaseExtractor:
             meta[key] = Meta(value, line_index + index)
 
         return meta
+        lines = []
+
+        meta = {}
+
+        for line in fd:
+            if self.is_empty_line(line.strip()):
+                break
+            lines.append(line)
 
     def get_account_number(self, line: Dict[str, str]) -> str:
         raise NotImplementedError()
