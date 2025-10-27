@@ -117,7 +117,9 @@ class V2Extractor(BaseExtractor):
         return line == '""'
 
     def matches_header(self, line: str) -> bool:
-        return line.startswith(self._expected_header_prefix)
+        """Return true if the line matches the expected header for this extractor"""
+
+        raise NotImplementedError()
 
     def get_amount(self, line: Dict[str, str]) -> str:
         return line["Betrag"].rstrip(" €")
